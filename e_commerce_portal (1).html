@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEase - E-Commerce Portal</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fafafa;
+      color: #333;
+    }
+    header {
+      background-color: #222;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      font-size: 1.5em;
+      letter-spacing: 1px;
+    }
+    nav {
+      background-color: #444;
+      display: flex;
+      justify-content: center;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 14px 20px;
+      display: block;
+      transition: background 0.3s;
+    }
+    nav a:hover {
+      background-color: #ff9900;
+    }
+    section {
+      padding: 30px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .product {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .product:hover {
+      transform: translateY(-5px);
+    }
+    .product img {
+      width: 100%;
+      border-radius: 8px;
+    }
+    .product h3 {
+      margin: 10px 0;
+    }
+    button {
+      background-color: #ff9900;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #e68a00;
+    }
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      max-width: 400px;
+      margin: 20px auto;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    🛍️ Welcome to ShopEase
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#register">Register</a>
+    <a href="#login">Login</a>
+    <a href="#contact">Contact</a>
+    <a href="#about">About</a>
+  </nav>
+
+  <section id="home">
+    <h2>Shop the Latest Trends</h2>
+    <p>ShopEase brings you a smooth and stylish shopping experience with everything you love in one place!</p>
+  </section>
+
+  <section id="products">
+    <h2>Our Products</h2>
+    <div class="product-grid">
+      <div class="product">
+        <img src="https://picsum.photos/200?random=1" alt="Product">
+        <h3>Bluetooth Speaker</h3>
+        <p>₹1,499</p>
+        <button onclick="addToWishlist('Bluetooth Speaker')">Add to Wishlist</button>
+        <button onclick="addToOrder('Bluetooth Speaker')">Order Now</button>
+      </div>
+      <div class="product">
+        <img src="https://picsum.photos/200?random=2" alt="Product">
+        <h3>Smartphone</h3>
+        <p>₹15,999</p>
+        <button onclick="addToWishlist('Smartphone')">Add to Wishlist</button>
+        <button onclick="addToOrder('Smartphone')">Order Now</button>
+      </div>
+      <div class="product">
+        <img src="https://picsum.photos/200?random=3" alt="Product">
+        <h3>Wireless Earbuds</h3>
+        <p>₹2,499</p>
+        <button onclick="addToWishlist('Wireless Earbuds')">Add to Wishlist</button>
+        <button onclick="addToOrder('Wireless Earbuds')">Order Now</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="register">
+    <h2>Create an Account</h2>
+    <form onsubmit="return validateRegistration()">
+      <input type="text" id="regName" placeholder="Full Name" required>
+      <input type="email" id="regEmail" placeholder="Email" required>
+      <input type="password" id="regPassword" placeholder="Password" required>
+      <button type="submit">Register</button>
+    </form>
+  </section>
+
+  <section id="login">
+    <h2>Login</h2>
+    <form onsubmit="return validateLogin()">
+      <input type="email" id="loginEmail" placeholder="Email" required>
+      <input type="password" id="loginPassword" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+  </section>
+
+  <section id="wishlist">
+    <h2>Your Wishlist</h2>
+    <ul id="wishlistItems"></ul>
+  </section>
+
+  <section id="orders">
+    <h2>Your Orders</h2>
+    <ul id="orderList"></ul>
+  </section>
+
+  <section id="reviews">
+    <h2>Customer Reviews</h2>
+    <form>
+      <textarea id="reviewText" placeholder="Write your review here..."></textarea>
+      <button type="button" onclick="submitReview()">Submit Review</button>
+    </form>
+    <ul id="reviewList"></ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <form>
+      <input type="text" placeholder="Name" required>
+      <input type="email" placeholder="Email" required>
+      <textarea placeholder="Message" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>ShopEase is a simple, elegant e-commerce demo website built using HTML, CSS, and JavaScript for learning purposes.</p>
+  </section>
+
+  <footer>
+    © 2025 ShopEase | Created for Educational Use
+  </footer>
+
+  <script>
+    function validateRegistration() {
+      const name = document.getElementById('regName').value;
+      const email = document.getElementById('regEmail').value;
+      const password = document.getElementById('regPassword').value;
+      if (!name || !email || !password) {
+        alert('Please fill all fields!');
+        return false;
+      }
+      alert('Registration Successful!');
+      return false;
+    }
+
+    function validateLogin() {
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+      if (!email || !password) {
+        alert('Please enter email and password!');
+        return false;
+      }
+      alert('Login Successful!');
+      return false;
+    }
+
+    function addToWishlist(item) {
+      const list = document.getElementById('wishlistItems');
+      const li = document.createElement('li');
+      li.textContent = item;
+      list.appendChild(li);
+    }
+
+    function addToOrder(item) {
+      const list = document.getElementById('orderList');
+      const li = document.createElement('li');
+      li.textContent = item + ' - Ordered';
+      list.appendChild(li);
+    }
+
+    function submitReview() {
+      const text = document.getElementById('reviewText').value;
+      if (text.trim() === '') {
+        alert('Please enter your review!');
+        return;
+      }
+      const list = document.getElementById('reviewList');
+      const li = document.createElement('li');
+      li.textContent = text;
+      list.appendChild(li);
+      document.getElementById('reviewText').value = '';
+      alert('Review Submitted!');
+    }
+  </script>
+</body>
+</html>
